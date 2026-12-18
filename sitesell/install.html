@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Y8X Cheats | Installation</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="icon" href="https://cdn.discordapp.com/icons/RSXAqgnJ7E/none.png">
+</head>
+<body>
+
+    <nav class="navbar">
+        <div class="container">
+            <div class="nav-brand">Y8<span>X</span></div>
+            <ul class="nav-menu">
+                <li><a href="index.html">Accueil</a></li>
+                <li><a href="cheats.html">Cheats</a></li>
+                <li><a href="status.html">Statut</a></li>
+            </ul>
+            <div class="nav-actions">
+                <button class="theme-toggle" id="theme-toggle" title="Thème">Thème</button>
+                <button class="mobile-toggle">Menu</button>
+                <a href="https://discord.gg/RSXAqgnJ7E" class="btn-discord" target="_blank">
+                    <span class="d-icon"></span> Discord
+                </a>
+                <div class="nav-lang" title="Changer de langue">
+                    <span id="nav-lang-current">FR</span>
+                    <span class="lang-arrow">▼</span>
+                    <div id="nav-lang-menu" class="hidden">
+                        <button onclick="setLang('fr')">Français</button>
+                        <button onclick="setLang('en')">English</button>
+                        <button onclick="setLang('es')">Español</button>
+                        <button onclick="setLang('pt')">Português</button>
+                    </div>
+                </div>
+                <div class="nav-discord-stats">
+                    <span id="nav-member-count">--</span> membres |
+                    <span id="nav-online-count">--</span> en ligne
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <header class="page-header">
+        <div class="container">
+            <h1 id="install-title" data-i18n="installTitle">Installation</h1>
+            <p class="page-sub" id="install-sub" data-i18n="installSub">Suivez les étapes.</p>
+            <div class="meta-row" style="margin-top:16px; gap:24px; flex-wrap:wrap;">
+                <div class="meta-item" style="min-width:unset; flex:none;">
+                    <div class="label" data-i18n="installStatus">Statut</div>
+                    <div class="value" id="install-status">--</div>
+                </div>
+                <div class="meta-item" style="min-width:unset; flex:none;">
+                    <div class="label" data-i18n="installType">Type</div>
+                    <div class="value" id="install-type">--</div>
+                </div>
+                <div class="meta-item" style="min-width:unset; flex:none;">
+                    <div class="label" data-i18n="installGame">Jeu</div>
+                    <div class="value" id="install-game">--</div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <section class="section">
+        <div class="container">
+            <div id="install-loading">
+                <div class="loading-state">
+                    <div class="spinner"></div>
+                    <p>Chargement de la fiche...</p>
+                </div>
+            </div>
+            <div id="install-content" class="hidden">
+                <div class="install-hero" style="display:flex; gap:24px; align-items:flex-start; margin-bottom:32px; flex-wrap:wrap;">
+                    <div style="flex:1; min-width:260px;">
+                        <img id="install-image" src="" alt="" class="cheat-image" style="width:100%; height:240px; object-fit:cover; border-radius:8px; border:1px solid var(--border);">
+                    </div>
+                    <div style="flex:1; min-width:260px;">
+                        <div class="install-box">
+                            <h4 data-i18n="installLink">Lien d'installation</h4>
+                            <a id="install-link" href="#" class="btn btn-primary" target="_blank" style="width:100%;">Installer le cheat</a>
+                            <p id="install-link-note" style="color:var(--text-muted); font-size:0.85rem; margin-top:10px;"></p>
+                        </div>
+                        <div id="install-code-wrap" class="hidden" style="margin-top:16px;">
+                            <div class="install-box">
+                                <h4 data-i18n="installSteps">Script à exécuter</h4>
+                                <div class="code-block" id="install-code"></div>
+                                <div class="code-actions" style="margin-top:12px;">
+                                    <button class="btn-copy" id="btn-copy-install">Copier</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="install-box">
+                    <h4 data-i18n="installSteps">Étapes d'installation</h4>
+                    <ol id="install-steps"></ol>
+                </div>
+
+                <div class="install-box">
+                    <h4 data-i18n="installFeatures">Fonctionnalités</h4>
+                    <ul class="cheat-features" id="install-features"></ul>
+                </div>
+
+                <div style="background:var(--card); border:1px solid var(--border); border-radius:10px; padding:24px; margin-top:24px;">
+                    <h4 style="margin-bottom:12px; color:var(--accent);" data-i18n="installHelp">Besoin d'aide ?</h4>
+                    <p style="color:var(--text-muted); margin-bottom:16px;">Rejoignez le Discord Y8X pour l'installation et le support.</p>
+                    <a href="https://discord.gg/RSXAqgnJ7E" class="btn btn-outline" target="_blank">Ouvrir le Discord</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-bottom">
+                <div>&copy; <span id="year"></span> Y8X Cheats.</div>
+                <div>discord.gg/RSXAqgnJ7E</div>
+            </div>
+        </div>
+    </footer>
+
+    <div id="lang-modal" class="modal-overlay">
+        <div class="modal">
+            <div class="modal-body">
+                <h3 data-i18n="langChoose" style="font-family:'Rajdhani',sans-serif; text-transform:uppercase; margin-bottom:8px;">Choisir la langue</h3>
+                <p style="color:var(--text-muted); margin-bottom:26px;">Sélectionnez votre langue / Select your language</p>
+                <div class="lang-grid">
+                    <button class="btn btn-primary" onclick="setLang('fr')">Français</button>
+                    <button class="btn btn-outline" onclick="setLang('en')">English</button>
+                    <button class="btn btn-outline" onclick="setLang('es')">Español</button>
+                    <button class="btn btn-outline" onclick="setLang('pt')">Português</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="config.js"></script>
+    <script src="lang.js"></script>
+    <script src="script.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', async () => {
+            document.getElementById('year').textContent = new Date().getFullYear();
+            await fetchCheats();
+            const params = new URLSearchParams(location.search);
+            const cheatId = params.get('cheat');
+            const content = document.getElementById('install-content');
+            const loading = document.getElementById('install-loading');
+
+            if (!cheatId || !state.cheats[cheatId]) {
+                if (loading) loading.innerHTML = '<div class="empty-state"><h3>Cheat introuvable</h3><p>Ce cheat n\'existe pas.</p></div>';
+                return;
+            }
+
+            const c = state.cheats[cheatId];
+            if (loading) loading.remove();
+
+            document.getElementById('install-title').textContent = c.title;
+            document.getElementById('install-sub').textContent = c.game + ' — ' + c.type;
+            document.getElementById('install-status').textContent = statusLabel(c.status);
+            document.getElementById('install-status').className = 'value ' + statusClass(c.status);
+            document.getElementById('install-type').textContent = c.type;
+            document.getElementById('install-game').textContent = c.game;
+            document.getElementById('install-image').src = c.image || '';
+            document.getElementById('install-image').alt = c.title;
+
+            const linkEl = document.getElementById('install-link');
+            const noteEl = document.getElementById('install-link-note');
+            if (c.link && c.link !== '#') {
+                linkEl.href = c.link;
+                noteEl.textContent = 'Lien externe — téléchargement officiel.';
+            } else {
+                linkEl.style.display = 'none';
+                noteEl.textContent = 'Pas de lien direct. Demandez l\'accès sur le Discord.';
+            }
+
+            const codeWrap = document.getElementById('install-code-wrap');
+            const codeEl = document.getElementById('install-code');
+            const copyBtn = document.getElementById('btn-copy-install');
+            if (c.code) {
+                codeWrap.classList.remove('hidden');
+                codeEl.textContent = c.code;
+                copyBtn.addEventListener('click', () => {
+                    navigator.clipboard.writeText(c.code).then(() => {
+                        const old = copyBtn.textContent;
+                        copyBtn.textContent = 'Copié !';
+                        setTimeout(() => copyBtn.textContent = old, 1200);
+                        showToast('Script copié', 'success');
+                    });
+                });
+            }
+
+            const stepsEl = document.getElementById('install-steps');
+            const steps = c.steps || ['Désactivez l\'antivirus temporairement.', 'Téléchargez le cheat.', 'Extrayez l\'archive.', 'Lancez le jeu, puis le cheat en administrateur.', 'Ouvrez le menu (INSERT ou F5).'];
+            stepsEl.innerHTML = steps.map(s => `<li>${escapeHtml(s)}</li>`).join('');
+
+            const featsEl = document.getElementById('install-features');
+            featsEl.innerHTML = (c.features || []).map(f => `<li>${escapeHtml(f)}</li>`).join('');
+
+            content.classList.remove('hidden');
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Y8X Cheats | Administration</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="icon" href="https://cdn.discordapp.com/icons/RSXAqgnJ7E/none.png">
+</head>
+<body>
+
+    <nav class="navbar">
+        <div class="container">
+            <div class="nav-brand">Y8<span>X</span></div>
+            <ul class="nav-menu">
+                <li><a href="index.html">Accueil</a></li>
+                <li><a href="cheats.html">Cheats</a></li>
+                <li><a href="status.html">Statut</a></li>
+            </ul>
+            <div class="nav-actions">
+                <button class="theme-toggle" id="theme-toggle" title="Thème">Thème</button>
+                <button class="mobile-toggle">Menu</button>
+                <a href="https://discord.gg/RSXAqgnJ7E" class="btn-discord" target="_blank">
+                    <span class="d-icon"></span> Discord
+                </a>
+                <div class="nav-lang" title="Changer de langue">
+                    <span id="nav-lang-current">FR</span>
+                    <span class="lang-arrow">▼</span>
+                    <div id="nav-lang-menu" class="hidden">
+                        <button onclick="setLang('fr')">Français</button>
+                        <button onclick="setLang('en')">English</button>
+                        <button onclick="setLang('es')">Español</button>
+                        <button onclick="setLang('pt')">Português</button>
+                    </div>
+                </div>
+                <div class="nav-discord-stats">
+                    <span id="nav-member-count">--</span> membres |
+                    <span id="nav-online-count">--</span> en ligne
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <header class="page-header">
+        <div class="container">
+            <h1 data-i18n="adminTitle">Panneau d'administration</h1>
+            <p class="page-sub" data-i18n="adminSub">Modifiez les statuts des cheats. Accès réservé.</p>
+        </div>
+    </header>
+
+    <section class="section">
+        <div class="container">
+            <div id="admin-login">
+                <div style="max-width:420px; margin:0 auto;">
+                    <div class="auth-card" style="max-width:100%;">
+                        <h2>Authentification admin</h2>
+                        <div class="form-group">
+                            <label>Mot de passe admin</label>
+                            <input type="password" id="admin-pass" class="form-control" placeholder="Mot de passe">
+                        </div>
+                        <button class="btn btn-primary btn-block" id="btn-admin-login">Se connecter</button>
+                        <div id="admin-login-msg" style="margin-top:12px; font-size:0.8rem; color:var(--danger);"></div>
+                    </div>
+                </div>
+            </div>
+
+            <div id="admin-panel" class="hidden">
+                <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:24px; flex-wrap:wrap; gap:12px;">
+                    <div>
+                        <h2 style="font-family:'Rajdhani',sans-serif; text-transform:uppercase; margin-bottom:4px;">Cheats</h2>
+                        <p style="color:var(--text-muted); font-size:0.9rem;">Modifiez le statut puis enregistrez.</p>
+                    </div>
+                    <button class="btn btn-outline" id="btn-refresh">Rafraîchir</button>
+                </div>
+
+                <div style="background:var(--card); border:1px solid var(--border); border-radius:10px; overflow:hidden;">
+                    <table class="admin-table">
+                        <thead>
+                            <tr>
+                                <th style="width:40px;">#</th>
+                                <th>Cheat</th>
+                                <th style="width:140px;">Jeu</th>
+                                <th style="width:140px;">Statut</th>
+                                <th style="width:120px;">Type</th>
+                                <th style="width:160px;">Action</th>
+                            </tr>
+                        </thead>
+                        <tbody id="admin-table-body"></tbody>
+                    </table>
+                </div>
+
+                <div style="margin-top:24px; text-align:right;">
+                    <input type="password" id="admin-save-pass" class="form-control" placeholder="Mot de passe admin pour enregistrer" style="max-width:300px; display:inline-block; width:auto;">
+                    <button class="btn btn-primary" id="btn-save-status" style="margin-left:12px;">Enregistrer les statuts</button>
+                </div>
+                <div id="admin-save-msg" style="margin-top:12px; font-size:0.8rem;"></div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-bottom">
+                <div>&copy; <span id="year"></span> Y8X Cheats.</div>
+                <div>discord.gg/RSXAqgnJ7E</div>
+            </div>
+        </div>
+    </footer>
+
+    <div id="lang-modal" class="modal-overlay">
+        <div class="modal">
+            <div class="modal-body">
+                <h3 data-i18n="langChoose" style="font-family:'Rajdhani',sans-serif; text-transform:uppercase; margin-bottom:8px;">Choisir la langue</h3>
+                <p style="color:var(--text-muted); margin-bottom:26px;">Sélectionnez votre langue / Select your language</p>
+                <div class="lang-grid">
+                    <button class="btn btn-primary" onclick="setLang('fr')">Français</button>
+                    <button class="btn btn-outline" onclick="setLang('en')">English</button>
+                    <button class="btn btn-outline" onclick="setLang('es')">Español</button>
+                    <button class="btn btn-outline" onclick="setLang('pt')">Português</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="config.js"></script>
+    <script src="lang.js"></script>
+    <script src="script.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            document.getElementById('year').textContent = new Date().getFullYear();
+            const loginView = document.getElementById('admin-login');
+            const panelView = document.getElementById('admin-panel');
+            const tbody = document.getElementById('admin-table-body');
+            const saveMsg = document.getElementById('admin-save-msg');
+
+            let cheats = {};
+            let edits = {};
+            const statuses = ['undetected', 'outdated', 'detected'];
+
+            async function load() {
+                try {
+                    const res = await fetch(Y8X_CONFIG.api.cheatStatus, { cache: 'no-store' });
+                    if (res.ok) cheats = await res.json();
+                } catch (e) {
+                    try {
+                        const res2 = await fetch(Y8X_CONFIG.api.cheatsJson, { cache: 'no-store' });
+                        if (res2.ok) cheats = await res2.json();
+                    } catch (e2) {}
+                }
+                render();
+            }
+
+            function statusOption(current) {
+                return statuses.map(s => {
+                    const sel = s === current ? 'selected' : '';
+                    return `<option value="${s}" ${sel}>${statusLabel(s)}</option>`;
+                }).join('');
+            }
+
+            function render() {
+                tbody.innerHTML = Object.entries(cheats || {}).map(([id, c], i) => {
+                    const cur = edits[id] || c.status;
+                    return `<tr>
+                        <td>${i + 1}</td>
+                        <td>${escapeHtml(c.title || id)}</td>
+                        <td>${escapeHtml(c.game || '-')}</td>
+                        <td><select class="form-control" data-id="${id}" style="max-width:140px; padding:6px 10px; font-size:0.8rem; background:var(--bg-alt); border:1px solid var(--border); color:var(--text);">${statusOption(cur)}</select></td>
+                        <td>${escapeHtml(c.type || '-')}</td>
+                        <td><a href="install.html?cheat=${id}" class="btn-link" style="font-size:0.8rem;">Voir</a></td>
+                    </tr>`;
+                }).join('');
+                tbody.querySelectorAll('select').forEach(sel => {
+                    sel.addEventListener('change', () => { edits[sel.getAttribute('data-id')] = sel.value; });
+                });
+            }
+
+            document.getElementById('btn-admin-login').addEventListener('click', async () => {
+                const pass = document.getElementById('admin-pass').value;
+                try {
+                    const res = await fetch(Y8X_CONFIG.api.base + '/update-cheat-status', {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({ adminPassword: pass, cheatId: 'test', status: 'undetected' })
+                    });
+                    if (res.status === 401) {
+                        document.getElementById('admin-login-msg').textContent = 'Mot de passe incorrect.';
+                    } else {
+                        loginView.classList.add('hidden');
+                        panelView.classList.remove('hidden');
+                        await load();
+                    }
+                } catch (e) {
+                    document.getElementById('admin-login-msg').textContent = 'Erreur API.';
+                }
+            });
+
+            document.getElementById('btn-refresh').addEventListener('click', load);
+
+            document.getElementById('btn-save-status').addEventListener('click', async () => {
+                const pass = document.getElementById('admin-save-pass').value;
+                if (!pass) { saveMsg.textContent = 'Mot de passe requis.'; saveMsg.style.color = 'var(--danger)'; return; }
+                const pending = Object.entries(edits);
+                if (!pending.length) { saveMsg.textContent = 'Aucune modification.'; saveMsg.style.color = 'var(--text-muted)'; return; }
+                saveMsg.textContent = 'Enregistrement...';
+                saveMsg.style.color = 'var(--text-muted)';
+                let ok = true;
+                for (const [id, status] of pending) {
+                    const res = await fetch(Y8X_CONFIG.api.base + '/update-cheat-status', {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({ adminPassword: pass, cheatId: id, status })
+                    });
+                    if (!res.ok) ok = false;
+                }
+                if (ok) {
+                    saveMsg.textContent = 'Statuts enregistrés.';
+                    saveMsg.style.color = 'var(--success)';
+                    edits = {};
+                    await load();
+                } else {
+                    saveMsg.textContent = 'Échec. Vérifiez le mot de passe.';
+                    saveMsg.style.color = 'var(--danger)';
+                }
+            });
+
+            function escapeHtml(t) { if (!t) return ''; const d = document.createElement('div'); d.textContent = String(t); return d.innerHTML; }
+            function statusLabel(s) { const v = String(s || '').toLowerCase(); const m = { undetected: 'Indétecté', outdated: 'Dépassé', detected: 'Détecté' }; return m[v] || 'Inconnu'; }
+        });
+    </script>
+</body>
+</html>

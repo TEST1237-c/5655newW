@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Y8X Cheats | Cheats & comptes</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="icon" href="https://cdn.discordapp.com/icons/RSXAqgnJ7E/none.png">
+</head>
+<body>
+
+    <nav class="navbar">
+        <div class="container">
+            <div class="nav-brand">Y8<span>X</span></div>
+            <ul class="nav-menu">
+                <li><a href="index.html" class="active" data-i18n="navHome">Accueil</a></li>
+                <li><a href="cheats.html" data-i18n="navCheats">Cheats</a></li>
+                <li><a href="status.html" data-i18n="navStatus">Statut</a></li>
+            </ul>
+            <div class="nav-actions">
+                <button class="theme-toggle" id="theme-toggle" title="Thème">Thème</button>
+                <button class="mobile-toggle">Menu</button>
+                <a href="https://discord.gg/RSXAqgnJ7E" class="btn-discord" target="_blank">
+                    <span class="d-icon"></span> Discord
+                </a>
+                <div class="nav-discord-stats">
+                    <span id="nav-member-count">--</span> membres |
+                    <span id="nav-online-count">--</span> en ligne
+                </div>
+                <div class="nav-lang" title="Changer de langue">
+                    <span id="nav-lang-current">FR</span>
+                    <span class="lang-arrow">▼</span>
+                    <div id="nav-lang-menu" class="hidden">
+                        <button onclick="setLang('fr')">Français</button>
+                        <button onclick="setLang('en')">English</button>
+                        <button onclick="setLang('es')">Español</button>
+                        <button onclick="setLang('pt')">Português</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <header class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <h1 data-i18n="heroTitle">Y8X Cheats</h1>
+                <p class="hero-sub" data-i18n="heroSub">
+                    Cheats externes et internes suivis en temps réel. CS2, GTA 5, FiveM, Combat Master, Roblox et plus.
+                    Rejoignez <strong id="hero-members">1 300+</strong> membres sur Discord.
+                </p>
+                <div class="hero-actions">
+                    <a href="cheats.html" class="btn btn-primary" data-i18n="heroBtnCheats">Voir les cheats</a>
+                    <a href="https://discord.gg/RSXAqgnJ7E" class="btn btn-outline" target="_blank" data-i18n="heroBtnDiscord">Rejoindre le Discord</a>
+                </div>
+            </div>
+            <div class="hero-discord">
+                <div class="discord-card">
+                    <div class="discord-header">
+                        <img src="https://cdn.discordapp.com/icons/RSXAqgnJ7e/none.png" alt="Y8X" class="discord-icon-big">
+                        <div class="discord-info">
+                            <div class="discord-name">Y8X Community</div>
+                            <div class="discord-invite">discord.gg/RSXAqgnJ7e</div>
+                        </div>
+                    </div>
+                    <div class="discord-stats">
+                        <div class="stat">
+                            <div class="stat-value" id="member-count">1 300</div>
+                            <div class="stat-label">membres</div>
+                        </div>
+                        <div class="stat">
+                            <div class="stat-value" id="online-count">--</div>
+                            <div class="stat-label">en ligne</div>
+                        </div>
+                    </div>
+                    <a href="https://discord.gg/RSXAqgnJ7E" class="btn btn-discord-block" target="_blank" data-i18n="heroDiscordJoin">
+                        Rejoindre le serveur
+                    </a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <section class="section">
+        <div class="container">
+            <div class="key-stats">
+                <div class="stat-box">
+                    <div class="big" id="stat-cheats">--</div>
+                    <div class="label" data-i18n="statsCheats">Cheats disponibles</div>
+                </div>
+                <div class="stat-box">
+                    <div class="big" id="stat-undetected">--</div>
+                    <div class="label" data-i18n="statsUndetected">Indétectés</div>
+                </div>
+                <div class="stat-box">
+                    <div class="big">6+</div>
+                    <div class="label" data-i18n="statsGames">Jeux supportés</div>
+                </div>
+                <div class="stat-box">
+                    <div class="big" id="stat-members">1 300+</div>
+                    <div class="label" data-i18n="statsMembers">Membres Discord</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section features">
+        <div class="container">
+            <div class="section-title">
+                <h2 data-i18n="featuredTitle">Pourquoi Y8X</h2>
+                <p>Statut vérifié avant installation, pas de surprise.</p>
+            </div>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">&#128161;</div>
+                    <h3>Statut en direct</h3>
+                    <p>Sachez si le cheat est indétecté, dépassé ou détecté avant de l'installer.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">&#128187;</div>
+                    <h3>Multi-jeux</h3>
+                    <p>CS2, GTA 5 Online, FiveM, Combat Master, Roblox, World War Legion, Bloodstrike.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">&#128274;</div>
+                    <h3>Support Discord</h3>
+                    <p>Aide à l'installation et annonces directement sur le serveur.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">&#128175;</div>
+                    <h3>Mises à jour</h3>
+                    <p>Les cheats sont mis à jour dès qu'une détection est signalée.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section">
+        <div class="container">
+            <div class="section-title">
+                <h2 data-i18n="featuredTitle">Cheats populaires</h2>
+                <p data-i18n="featuredSub">Sélection actuelle.</p>
+            </div>
+            <div id="featured-grid" class="cheats-grid">
+                <div class="loading-state"><div class="spinner"></div><p>Chargement...</p></div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section" style="background: var(--bg-alt); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); text-align: center;">
+        <div class="container">
+            <h2 style="font-family:'Rajdhani',sans-serif; font-size:2rem; text-transform:uppercase; margin-bottom:16px;" data-i18n="ctaTitle">Besoin d'aide ?</h2>
+            <p style="color:var(--text-muted); max-width:600px; margin:0 auto 24px;" data-i18n="ctaSub">Rejoignez le Discord Y8X pour l'installation et le support.</p>
+            <a href="https://discord.gg/RSXAqgnJ7E" class="btn btn-primary" target="_blank" style="font-size:1rem;" data-i18n="ctaBtn">Rejoindre le serveur Discord</a>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <span class="footer-brand">Y8<span>X</span></span>
+                    <p style="color:var(--text-muted); font-size:0.9rem; margin-top:10px;">Cheats & statut en temps réel. 1300+ membres.</p>
+                </div>
+                <div class="footer-col">
+                    <h4 data-i18n="footerNav">Navigation</h4>
+                    <ul>
+                        <li><a href="index.html" data-i18n="navHome">Accueil</a></li>
+                        <li><a href="cheats.html" data-i18n="navCheats">Cheats</a></li>
+                        <li><a href="status.html" data-i18n="navStatus">Statut</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4 data-i18n="footerGames">Jeux</h4>
+                    <ul>
+                        <li><a href="#">CS2</a></li>
+                        <li><a href="#">GTA 5</a></li>
+                        <li><a href="#">FiveM</a></li>
+                        <li><a href="#">Combat Master</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4 data-i18n="footerCommunity">Communauté</h4>
+                    <ul>
+                        <li><a href="https://discord.gg/RSXAqgnJ7E" target="_blank">Discord</a></li>
+                        <li><a href="#">Support</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <div data-i18n="footerCopy">&copy; <span id="year"></span> Y8X Cheats.</div>
+                <div>discord.gg/RSXAqgnJ7e</div>
+            </div>
+        </div>
+    </footer>
+
+    <div id="lang-modal" class="modal-overlay">
+        <div class="modal">
+            <div class="modal-body">
+                <h3 data-i18n="langChoose" style="font-family:'Rajdhani',sans-serif; text-transform:uppercase; margin-bottom:8px;">Choisir la langue</h3>
+                <p style="color:var(--text-muted); margin-bottom:26px;">Sélectionnez votre langue / Select your language</p>
+                <div class="lang-grid">
+                    <button class="btn btn-primary" onclick="setLang('fr')" data-i18n="btnFr">Français</button>
+                    <button class="btn btn-outline" onclick="setLang('en')" data-i18n="btnEn">English</button>
+                    <button class="btn btn-outline" onclick="setLang('es')" data-i18n="btnEs">Español</button>
+                    <button class="btn btn-outline" onclick="setLang('pt')" data-i18n="btnPt">Português</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="config.js"></script>
+    <script src="lang.js"></script>
+    <script src="script.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', async () => {
+            document.getElementById('year').textContent = new Date().getFullYear();
+            const cheats = await fetchCheats();
+            const total = Object.keys(cheats).length;
+            const undetected = Object.values(cheats).filter(c => String(c.status).toLowerCase() === 'undetected').length;
+            document.getElementById('stat-cheats').textContent = total;
+            document.getElementById('stat-undetected').textContent = undetected;
+
+            const grid = document.getElementById('featured-grid');
+            const loading = grid.querySelector('.loading-state');
+            if (loading) loading.remove();
+            Object.entries(cheats).slice(0, 4).forEach(([id, c]) => {
+                const cls = statusClass(c.status);
+                const card = document.createElement('article');
+                card.className = 'cheat-card';
+                card.innerHTML = `
+                    <div class="cheat-image-wrap">
+                        <img src="${escapeHtml(c.image || '')}" alt="${escapeHtml(c.title || '')}" class="cheat-image">
+                        <span class="cheat-tag ${cls}">${statusLabel(c.status)}</span>
+                    </div>
+                    <div class="cheat-body">
+                        <div class="cheat-header">
+                            <div class="cheat-title">${escapeHtml(c.title || 'Cheat')}</div>
+                            <div class="cheat-game">${escapeHtml(c.game || '')}</div>
+                        </div>
+                        <div class="cheat-type">${escapeHtml(c.type || '')}</div>
+                        <ul class="cheat-features">
+                            ${(c.features || []).map(f => `<li>${escapeHtml(f)}</li>`).join('')}
+                        </ul>
+                        <div class="cheat-footer">
+                            ${c.link && c.link !== '#'
+                                ? `<a href="${escapeHtml(c.link)}" target="_blank" class="btn btn-primary">Installer</a>`
+                                : `<button class="btn btn-outline modal-trigger" data-modal="${id}">Voir</button>`}
+                            ${c.hasModal ? `<button class="btn btn-outline modal-trigger" data-modal="${id}">Détails</button>` : ''}
+                        </div>
+                    </div>
+                `;
+                grid.appendChild(card);
+            });
+            grid.querySelectorAll('.modal-trigger').forEach(btn => {
+                btn.addEventListener('click', () => openModal(btn.getAttribute('data-modal')));
+            });
+        });
+    </script>
+</body>
+</html>

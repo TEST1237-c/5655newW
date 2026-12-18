@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Y8X Cheats | Statut système</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="icon" href="https://cdn.discordapp.com/icons/RSXAqgnJ7E/none.png">
+</head>
+<body>
+
+    <nav class="navbar">
+        <div class="container">
+            <div class="nav-brand">Y8<span>X</span></div>
+            <ul class="nav-menu">
+                <li><a href="index.html">Accueil</a></li>
+                <li><a href="cheats.html">Cheats</a></li>
+                <li><a href="status.html" class="active">Statut</a></li>
+            </ul>
+            <div class="nav-actions">
+                <button class="theme-toggle" id="theme-toggle" title="Thème">Thème</button>
+                <button class="mobile-toggle">Menu</button>
+                <a href="https://discord.gg/RSXAqgnJ7E" class="btn-discord" target="_blank">
+                    <span class="d-icon"></span> Discord
+                </a>
+                <div class="nav-lang" title="Changer de langue">
+                    <span id="nav-lang-current">FR</span>
+                    <span class="lang-arrow">▼</span>
+                    <div id="nav-lang-menu" class="hidden">
+                        <button onclick="setLang('fr')">Français</button>
+                        <button onclick="setLang('en')">English</button>
+                        <button onclick="setLang('es')">Español</button>
+                        <button onclick="setLang('pt')">Português</button>
+                    </div>
+                </div>
+                <div class="nav-discord-stats">
+                    <span id="nav-member-count">--</span> membres |
+                    <span id="nav-online-count">--</span> en ligne
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <header class="page-header">
+        <div class="container">
+            <h1 data-i18n="statusTitle">Statut du système</h1>
+            <p class="page-sub" data-i18n="statusSub">Disponibilité des services Y8X en temps réel.</p>
+        </div>
+    </header>
+
+    <section class="section">
+        <div class="container">
+            <div id="status-loading">
+                <div class="loading-state"><div class="spinner"></div><p>Chargement du statut...</p></div>
+            </div>
+            <div id="status-content" class="hidden">
+                <div class="key-stats" style="margin-bottom:32px;">
+                    <div class="stat-box">
+                        <div class="big" id="stat-site" class="value">--</div>
+                        <div class="label">Site web</div>
+                    </div>
+                    <div class="stat-box">
+                        <div class="big" id="stat-api" class="value">--</div>
+                        <div class="label">API cheats</div>
+                    </div>
+                    <div class="stat-box">
+                        <div class="big" id="stat-license" class="value">--</div>
+                        <div class="label">Serveur de licences</div>
+                    </div>
+                    <div class="stat-box">
+                        <div class="big" id="stat-discord" class="value">--</div>
+                        <div class="label">Discord</div>
+                    </div>
+                </div>
+
+                <div style="background:var(--card); border:1px solid var(--border); border-radius:10px; padding:26px;">
+                    <h3 style="font-family:'Rajdhani',sans-serif; text-transform:uppercase; margin-bottom:16px;" data-i18n="statusTitle">Composants</h3>
+                    <div id="components-list" style="display:grid; gap:12px;"></div>
+                </div>
+
+                <div style="background:var(--card); border:1px solid var(--border); border-radius:10px; padding:26px; margin-top:24px;">
+                    <h3 style="font-family:'Rajdhani',sans-serif; text-transform:uppercase; margin-bottom:16px;">Maintenance</h3>
+                    <div id="maintenance-list"><p style="color:var(--text-muted);">Aucune maintenance programmée.</p></div>
+                </div>
+
+                <div style="margin-top:24px; text-align:center;">
+                    <p style="color:var(--text-muted); font-size:0.85rem;">Un problème ? Signalez-le sur le <a href="https://discord.gg/RSXAqgnJ7E" target="_blank">Discord</a>.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-bottom">
+                <div>&copy; <span id="year"></span> Y8X Cheats.</div>
+                <div>discord.gg/RSXAqgnJ7E</div>
+            </div>
+        </div>
+    </footer>
+
+    <div id="lang-modal" class="modal-overlay">
+        <div class="modal">
+            <div class="modal-body">
+                <h3 data-i18n="langChoose" style="font-family:'Rajdhani',sans-serif; text-transform:uppercase; margin-bottom:8px;">Choisir la langue</h3>
+                <p style="color:var(--text-muted); margin-bottom:26px;">Sélectionnez votre langue / Select your language</p>
+                <div class="lang-grid">
+                    <button class="btn btn-primary" onclick="setLang('fr')">Français</button>
+                    <button class="btn btn-outline" onclick="setLang('en')">English</button>
+                    <button class="btn btn-outline" onclick="setLang('es')">Español</button>
+                    <button class="btn btn-outline" onclick="setLang('pt')">Português</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="config.js"></script>
+    <script src="lang.js"></script>
+    <script src="script.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', async () => {
+            document.getElementById('year').textContent = new Date().getFullYear();
+            const content = document.getElementById('status-content');
+            const loading = document.getElementById('status-loading');
+
+            const components = [
+                { name: 'Frontend', key: 'site', url: window.location.origin },
+                { name: 'API cheats', key: 'api', url: Y8X_CONFIG.api.cheatStatus },
+                { name: 'Licences', key: 'license', url: Y8X_CONFIG.api.maintenance },
+                { name: 'Discord', key: 'discord', url: Y8X_CONFIG.discord.widgetUrl }
+            ];
+
+            const results = {};
+            await Promise.all(components.map(async c => {
+                try {
+                    const start = Date.now();
+                    const res = await fetch(c.url, { cache: 'no-store', mode: 'cors' });
+                    results[c.key] = { ok: res.ok, ms: Date.now() - start };
+                } catch (e) {
+                    results[c.key] = { ok: false, ms: 0 };
+                }
+            }));
+
+            const setStat = (id, ok) => {
+                const el = document.getElementById(id);
+                el.textContent = ok ? 'Opérationnel' : 'Hors ligne';
+                el.className = 'value ' + (ok ? 'ok' : 'bad');
+            };
+            setStat('stat-site', results.site?.ok);
+            setStat('stat-api', results.api?.ok);
+            setStat('stat-license', results.license?.ok);
+            setStat('stat-discord', results.discord?.ok);
+
+            const list = document.getElementById('components-list');
+            list.innerHTML = components.map(c => {
+                const r = results[c.key] || { ok: false };
+                return `<div style="display:flex; justify-content:space-between; align-items:center; padding:12px 0; border-bottom:1px solid var(--border);"><span>${c.name}</span><span class="status-badge ${r.ok ? 'undetected' : 'detected'}"><span></span>${r.ok ? 'Opérationnel' : 'Hors ligne'}</span></div>`;
+            }).join('');
+
+            try {
+                const mres = await fetch(Y8X_CONFIG.api.maintenance, { cache: 'no-store' });
+                if (mres.ok) {
+                    const mdata = await mres.json();
+                    const mlist = document.getElementById('maintenance-list');
+                    if (mdata && mdata.active) {
+                        mlist.innerHTML = `<p style="color:var(--warning);"><strong>Maintenance :</strong> ${escapeHtml(mdata.message || 'En cours')}</p>`;
+                    } else {
+                        mlist.innerHTML = '<p style="color:var(--text-muted);">Aucune maintenance programmée.</p>';
+                    }
+                }
+            } catch (e) {}
+
+            if (loading) loading.remove();
+            content.classList.remove('hidden');
+        });
+
+        function escapeHtml(t) {
+            if (!t) return '';
+            const d = document.createElement('div');
+            d.textContent = String(t);
+            return d.innerHTML;
+        }
+    </script>
+</body>
+</html>

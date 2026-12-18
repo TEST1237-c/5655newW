@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Y8X Cheats | Catalogue</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="icon" href="https://cdn.discordapp.com/icons/RSXAqgnJ7E/none.png">
+</head>
+<body>
+
+    <nav class="navbar">
+        <div class="container">
+            <div class="nav-brand">Y8<span>X</span></div>
+            <ul class="nav-menu">
+                <li><a href="index.html">Accueil</a></li>
+                <li><a href="cheats.html" class="active">Cheats</a></li>
+                <li><a href="status.html">Statut</a></li>
+            </ul>
+            <div class="nav-actions">
+                <button class="theme-toggle" id="theme-toggle" title="Thème">Thème</button>
+                <button class="mobile-toggle">Menu</button>
+                <a href="https://discord.gg/RSXAqgnJ7E" class="btn-discord" target="_blank">
+                    <span class="d-icon"></span> Discord
+                </a>
+                <div class="nav-lang" title="Changer de langue">
+                    <span id="nav-lang-current">FR</span>
+                    <span class="lang-arrow">▼</span>
+                    <div id="nav-lang-menu" class="hidden">
+                        <button onclick="setLang('fr')">Français</button>
+                        <button onclick="setLang('en')">English</button>
+                        <button onclick="setLang('es')">Español</button>
+                        <button onclick="setLang('pt')">Português</button>
+                    </div>
+                </div>
+                <div class="nav-discord-stats">
+                    <span id="nav-member-count">--</span> membres |
+                    <span id="nav-online-count">--</span> en ligne
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <header class="page-header">
+        <div class="container">
+            <h1 data-i18n="cheatsTitle">Catalogue des cheats</h1>
+            <p class="page-sub" data-i18n="cheatsSub">
+                Consultez le statut avant d'installer. Besoin d'aide ? <a href="https://discord.gg/RSXAqgnJ7E" target="_blank">Discord</a>.
+            </p>
+            <div class="status-filters">
+                <button class="filter-btn active" data-filter="all" data-i18n="filterAll">Tous</button>
+                <button class="filter-btn" data-filter="undetected" data-i18n="filterUndetected">Indétecté</button>
+                <button class="filter-btn" data-filter="outdated" data-i18n="filterOutdated">Dépassé</button>
+                <button class="filter-btn" data-filter="detected" data-i18n="filterDetected">Détecté</button>
+            </div>
+        </div>
+    </header>
+
+    <section class="cheats-section">
+        <div class="container">
+            <div id="cheats-loading">
+                <div class="spinner"></div>
+                <p>Chargement du catalogue...</p>
+            </div>
+            <div id="cheats-empty" class="hidden">
+                <div class="empty-state">
+                    <h3>Aucun cheat trouvé</h3>
+                    <p>Essayez un autre filtre.</p>
+                </div>
+            </div>
+            <div id="cheats-grid" class="cheats-grid"></div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-bottom">
+                <div>&copy; <span id="year"></span> Y8X Cheats.</div>
+                <div>discord.gg/RSXAqgnJ7E</div>
+            </div>
+        </div>
+    </footer>
+
+    <div id="lang-modal" class="modal-overlay">
+        <div class="modal">
+            <div class="modal-body">
+                <h3 data-i18n="langChoose" style="font-family:'Rajdhani',sans-serif; text-transform:uppercase; margin-bottom:8px;">Choisir la langue</h3>
+                <p style="color:var(--text-muted); margin-bottom:26px;">Sélectionnez votre langue / Select your language</p>
+                <div class="lang-grid">
+                    <button class="btn btn-primary" onclick="setLang('fr')">Français</button>
+                    <button class="btn btn-outline" onclick="setLang('en')">English</button>
+                    <button class="btn btn-outline" onclick="setLang('es')">Español</button>
+                    <button class="btn btn-outline" onclick="setLang('pt')">Português</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="config.js"></script>
+    <script src="lang.js"></script>
+    <script src="script.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', async () => {
+            document.getElementById('year').textContent = new Date().getFullYear();
+            await fetchCheats();
+            renderCheats('all');
+            setupFilters();
+            loadModals();
+        });
+    </script>
+</body>
+</html>
